@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate of Marriage</title>
+
+    <style>
+
+        * 
+        
+        {
+            box-sizing: border-box;
+        }
+
+        body 
+        
+        {
+            margin: 0;
+            padding: 20px;
+            background: #e9e9e9;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #111;
+            font-size: 9px;
+        }
+
+        .page
+        
+        {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto 20px;
+            background: white;
+            padding: 8mm 9mm;
+            position: relative;
+            border: 1px solid #ccc;
+            box-shadow: 0 0 8px rgba(0,0,0,.15);
+        }
+
+        .gov-header 
+        
+        {
+            text-align: center;
+            line-height: 1.15;
+            margin-bottom: 2px;
+        }
+
+        .small-title 
+        
+        {
+            font-size: 7px;
+        }
+
+        .office-title 
+        
+        {
+            font-size: 8px;
+            font-weight: bold;
+        }
+
+        .main-title 
+        
+        {
+            font-size: 17px;
+            font-weight: bold;
+            letter-spacing: .3px;
+        }
+
+        .subtitle 
+        
+        {
+            font-size: 7px;
+            margin-top: 2px;
+        }
+
+        .form-table
+        
+        {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        .form-table td,
+        .form-table th 
+        
+        {
+            border: 1px solid #d96b8a;
+            padding: 2px 3px;
+            vertical-align: top;
+        }
+
+        .no-border td,
+        .no-border th
+        
+        {
+            border: none;
+        }
+
+        .label 
+        
+        {
+            color: #d14c70;
+            font-size: 7px;
+        }
+
+        .label-bold 
+        
+        {
+            color: #d14c70;
+            font-weight: bold;
+            font-size: 7px;
+        }
+
+        .number 
+        
+        {
+            color: #d14c70;
+            font-weight: bold;
+            margin-right: 3px;
+        }
+
+        input,
+        textarea,
+        select 
+        
+        {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 8px;
+            border: none;
+            border-bottom: 1px solid #555;
+            outline: none;
+            width: 100%;
+            background: transparent;
+            min-height: 14px;
+            padding: 1px 2px;
+        }
+
+        textarea 
+        
+        {
+            resize: vertical;
+            min-height: 35px;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus 
+        
+        {
+            background: #fffde8;
+            border-bottom-color: #c94c70;
+        }
+
+        .line-input 
+        
+        {
+            border-bottom: 1px solid #333;
+        }
+
+        .tiny-input 
+        
+        {
+            font-size: 7px;
+            min-height: 12px;
+        }
+
+        .small-input 
+        
+        {
+            width: 50px;
+        }
+
+        .medium-input 
+        
+        {
+            width: 100px;
+        }
+
+        .inline-input 
+        
+        {
+            display: inline-block;
+            width: auto;
+            min-width: 50px;
+        }
+
+        .two-col 
+        
+        {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .person-col 
+        
+        {
+            border: 1px solid #d96b8a;
+            min-height: 25px;
+        }
+
+        .person-title 
+        
+        {
+            text-align: center;
+            color: #d14c70;
+            font-weight: bold;
+            padding: 2px;
+            border-bottom: 1px solid #d96b8a;
+        }
+
+        .person-content 
+        
+        {
+            padding: 2px;
+        }
+
+        .name-row 
+        
+        {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 3px;
+        }
+
+        .date-row 
+        
+        {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 3px;
+        }
+
+        .row 
+        
+        {
+            display: grid;
+            grid-template-columns: 38% 62%;
+            border-bottom: 1px solid #d96b8a;
+            min-height: 20px;
+        }
+
+        .row > div 
+        
+        {
+            padding: 2px 3px;
+            border-right: 1px solid #d96b8a;
+        }
+
+        .row > div:last-child 
+        
+        {
+            border-right: none;
+        }
+
+        .full-row 
+        
+        {
+            border: 1px solid #d96b8a;
+            padding: 3px;
+        }
+
+        .section-title 
+        
+        {
+            text-align: center;
+            font-weight: bold;
+            color: #333;
+            font-size: 10px;
+            margin: 3px 0;
+        }
+
+        .checkbox-row 
+        
+        {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin: 2px 0;
+        }
+
+        .checkbox-row input[type="checkbox"] 
+        
+        {
+            width: 10px;
+            height: 10px;
+            min-height: 10px;
+            margin: 0;
+            accent-color: #c94c70;
+        }
+
+        .checkbox-text 
+        
+        {
+            font-size: 7px;
+        }
+
+        .signature-grid 
+        
+        {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .signature-box 
+        
+        {
+            text-align: center;
+            min-height: 48px;
+        }
+
+        .signature-line 
+        
+        {
+            border-bottom: 1px solid #222;
+            height: 27px;
+            margin-bottom: 2px;
+        }
+
+        .signature-label 
+        
+        {
+            font-size: 7px;
+        }
+
+        .box-grid 
+        
+        {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1px;
+            margin-top: 4px;
+        }
+
+        .number-box 
+        
+        {
+            border: 1px solid #555;
+            height: 16px;
+        }
+
+        .affidavit 
+        
+        {
+            font-size: 8px;
+            line-height: 1.4;
+        }
+
+        .affidavit p 
+        
+        {
+            margin: 5px 0;
+            text-align: justify;
+        }
+
+        .indent 
+        
+        {
+            margin-left: 15px;
+        }
+
+        .choice 
+        
+        {
+            display: inline-flex;
+            align-items: center;
+            margin-right: 12px;
+        }
+
+        .choice input 
+        
+        {
+            width: 10px;
+            height: 10px;
+            margin-right: 3px;
+        }
+
+        .controls 
+        
+        {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            z-index: 1000;
+            display: flex;
+            gap: 5px;
+        }
+
+        button 
+        
+        {
+            border: none;
+            background: #c94c70;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        button:hover 
+        
+        {
+            background: #a83d5c;
+        }
+
+        @media (max-width: 900px) 
+        {
+            body 
+            {
+                padding: 5px;
+            }
+
+            .page
+            {
+                width: 100%;
+                min-height: auto;
+                padding: 15px;
+            }
+
+            .two-col 
+            
+            {
+                grid-template-columns: 1fr;
+            }
+
+            .signature-grid 
+            
+            {
+                grid-template-columns: 1fr;
+            }
+
+            .controls 
+            
+            {
+                position: static;
+                justify-content: center;
+                margin-bottom: 10px;
+            }
+        }
+
+        @page 
+        
+        {
+            size: A4;
+            margin: 0;
+        }
+
+        @media print 
+        {
+            body 
+            {
+                background: white;
+                padding: 0;
+            }
+
+            .page 
+            {
+                width: 210mm;
+                min-height: 297mm;
+                margin: 0;
+                padding: 8mm 9mm;
+                border: none;
+                box-shadow: none;
+                page-break-after: always;
+            }
+
+            .controls 
+            {
+                display: none;
+            }
+
+            input,
+            textarea,
+            select 
+            {
+                background: transparent !important;
+            }
+        }
+        
+    </style>
+</head>
+
+<body>
+
+<div class="controls">
+    <button onclick="window.print()">Print Form</button>
+    <button onclick="clearForm()">Clear</button>
+</div>
+
+<div class="page">
+
+    <div class="gov-header">
+        <div class="small-title">Municipal Form No. 97</div>
+        <div class="small-title">(Revised January 2016)</div>
+        <div class="office-title">OFFICE OF THE CIVIL REGISTRAR GENERAL</div>
+        <div class="main-title">CERTIFICATE OF MARRIAGE</div>
+        <div class="subtitle">(To be accomplished in quadruplicate using black ink)</div>
+    </div>
+
+    <table class="form-table">
+        <tr>
+            <td style="width:50%;">
+                <span class="label">Province</span>
+                <input type="text" name="province">
+            </td>
+
+            <td style="width:25%;">
+                <span class="label">Registry No.</span>
+                <input type="text" name="registry_no">
+            </td>
+
+            <td style="width:25%;">
+                <span class="label">City/Municipality</span>
+                <input type="text" name="municipality">
+            </td>
+        </tr>
+    </table>
+
+    <div class="two-col">
+        
+        <div class="person-col">
+
+            <div class="person-title">
+                HUSBAND
+            </div>
+
+            <div class="person-content">
+
+                <div class="label-bold">1. Name of Contracting Parties</div>
+
+                <div class="name-row">
+                    <div>
+                        <span class="label">First</span>
+                        <input type="text" name="husband_first">
+                    </div>
+
+                    <div>
+                        <span class="label">Middle</span>
+                        <input type="text" name="husband_middle">
+                    </div>
+
+                    <div>
+                        <span class="label">Last</span>
+                        <input type="text" name="husband_last">
+                    </div>
+                </div>
+
+                <div style="margin-top:4px;">
+                    <span class="label">2a. Date of Birth</span>
+                    <div class="date-row">
+                        <input type="text" placeholder="Day">
+                        <input type="text" placeholder="Month">
+                        <input type="text" placeholder="Year">
+                        <input type="number" placeholder="Age">
+                    </div>
+                </div>
+
+                <div style="margin-top:4px;">
+                    <span class="label">2b. Age</span>
+                    <input type="number" name="husband_age">
+                </div>
+
+                <div style="margin-top:4px;">
+                    <span class="label">3. Place of Birth</span>
+                    <input type="text" name="husband_birthplace">
+                </div>
+
+                <div style="margin-top:4px;">
+                    <span class="label">4a. Sex</span>
+                    <select name="husband_sex">
+                        <option></option>
+                        <option>Male</option>
+                        <option>Female</option>
+                    </select>
+                </div>
+
+                <div style="margin-top:4px;">
+                    <span class="label">4b. Citizenship</span>
+                    <input type="text" name="husband_citizenship">
+                </div>
+
+                <div style="margin-top:4px;">
+                    <span class="label">5. Residence</span>
+                    <input type="text" name="husband_residence"
+                           placeholder="House No., St., Barangay, City/Municipality, Province, Country">
+                </div>
+
+                <div style="margin-top:4px;">
+                    <span class="label">6. Religion/Religious Sect</span>
+                    <input type="text" name="husband_religion">
+                </div>
+
+                <div style="margin-top:4px;">
+                    <span class="label">7. Civil Status</span>
+                    <input type="text" name="husband_civil_status">
+                </div>
+
+                <div style="margin-top:4px;">
+                    <span class="label">8. Name of Father</span>
+                    <div class="name-row">
+                        <input type="text" placeholder="First">
+                        <input type="text" placeholder="Middle">
+                        <input type="text" placeholder="Last">
+                    </div>
+                </div>
+
+                <div style="margin-top:4px;">
+                    <span class="label">9. Citizenship</span>
+                    <input type="text" name="husband_father_citizenship">
+                </div>
+
+                <div style="margin-top:4px;">
+                    <span class="label">10. Maiden Name of Mother</span>
+                    <div class="name-row">
+                        <input type="text" placeholder="First">
+                        <input type="text" placeholder="Middle">
+                        <input type="text" placeholder="Last">
+                    </div>
+                </div>
+
+                <div style="margin-top:4px;">
+                    <span class="label">11. Citizenship</span>
+                    <input type="text" name="husband_mother_citizenship">
+                </div>
+
+                <div style="margin-top:4px;">
+                    <span class="label">12. Name of Person Who Gave Consent</span>
+                    <div class="name-row">
+                        <input type="text" placeholder="First">
+                        <input type="text" placeholder="Middle">
+                        <input type="text" placeholder="Last">
+                    </div>
+                </div>
+
+                <div style="margin-top:4px;">
+                    <span class="label">13. Relationship</span>
+                    <input type="text">
+                </div>
+
+                <div style="margin-top:4px;">
+                    <span class="label">14. Residence</span>
+                    <input type="text">
+                </div>
+
+            </div>
+        </div>
+
+        <div class="person-col">
+
+            <div class="person-title">
+                WIFE
+            </div>
+
+            <div class="person-content">
+
+                <div class="label-bold">1. Name of Contracting Parties</div>
+
+                <div class="name-row">
+                    <div>
+                        <span class="label">First</span>
+                        <input type="text" name="wife_first">
+                    </div>
+
+                    <div>
+                        <span class="label">Middle</span>
+                        <input type="text" name="wife_middle">
+                    </div>
+
+                    <div>
+                        <span class="label">Last</span>
+                        <input type="text" name="wife_last">
+                    </div>
+                </div>
+
+                <div style="margin-top:4px;">
+                    <span class="label">2a. Date of Birth</span>
+                    <div class="date-row">
+                        <input type="text" placeholder="Day">
+                        <input type="text" placeholder="Month">
+                        <input type="text" placeholder="Year">
+                        <input type="number" placeholder="Age">
+                    </div>
+                </div>
+
+                <div style="margin-top:4px;">
+                    <span class="label">2b. Age</span>
+                    <input type="number" name="wife_age">
+                </div>
+
+                <div style="margin-top:4px;">
+                    <span class="label">3. Place of Birth</span>
+                    <input type="text" name="wife_birthplace">
+                </div>
+
+                <div style="margin-top:4px;">
+                    <span class="label">4a. Sex</span>
+                    <select name="wife_sex">
+                        <option></option>
+                        <option>Male</option>
+                        <option>Female</option>
+                    </select>
+                </div>
+
+                <div style="margin-top:4px;">
+                    <span class="label">4b. Citizenship</span>
+                    <input type="text" name="wife_citizenship">
+                </div>
+
+                <div style="margin-top:4px;">
+                    <span class="label">5. Residence</span>
+                    <input type="text" name="wife_residence"
+                           placeholder="House No., St., Barangay, City/Municipality, Province, Country">
+                </div>
+
+                <div style="margin-top:4px;">
+                    <span class="label">6. Religion/Religious Sect</span>
+                    <input type="text" name="wife_religion">
+                </div>
+
+                <div style="margin-top:4px;">
+                    <span class="label">7. Civil Status</span>
+                    <input type="text" name="wife_civil_status">
+                </div>
+
+                <div style="margin-top:4px;">
+                    <span class="label">8. Name of Father</span>
+                    <div class="name-row">
+                        <input type="text" placeholder="First">
+                        <input type="text" placeholder="Middle">
+                        <input type="text" placeholder="Last">
+                    </div>
+                </div>
+
+                <div style="margin-top:4px;">
+                    <span class="label">9. Citizenship</span>
+                    <input type="text">
+                </div>
+
+                <div style="margin-top:4px;">
+                    <span class="label">10. Maiden Name of Mother</span>
+                    <div class="name-row">
+                        <input type="text" placeholder="First">
+                        <input type="text" placeholder="Middle">
+                        <input type="text" placeholder="Last">
+                    </div>
+                </div>
+
+                <div style="margin-top:4px;">
+                    <span class="label">11. Citizenship</span>
+                    <input type="text">
+                </div>
+
+                <div style="margin-top:4px;">
+                    <span class="label">12. Name of Person Who Gave Consent</span>
+                    <div class="name-row">
+                        <input type="text" placeholder="First">
+                        <input type="text" placeholder="Middle">
+                        <input type="text" placeholder="Last">
+                    </div>
+                </div>
+
+                <div style="margin-top:4px;">
+                    <span class="label">13. Relationship</span>
+                    <input type="text">
+                </div>
+
+                <div style="margin-top:4px;">
+                    <span class="label">14. Residence</span>
+                    <input type="text">
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row">
+        <div>
+            <span class="number">15.</span>
+            <span class="label-bold">Place of Marriage</span>
+        </div>
+
+        <div>
+            <input type="text"
+                   placeholder="Office of the House / Barangay / Church / Mosque / City/Municipality / Province">
+        </div>
+    </div>
+
+    <div class="row">
+        <div>
+            <span class="number">16.</span>
+            <span class="label-bold">Date of Marriage</span>
+        </div>
+
+        <div>
+            <input type="date">
+        </div>
+    </div>
+
+    <div class="row">
+        <div>
+            <span class="number">17.</span>
+            <span class="label-bold">Time of Marriage</span>
+        </div>
+
+        <div>
+            <input type="time">
+        </div>
+    </div>
+
+    <div class="full-row" style="margin-top:3px;">
+
+        <div class="label-bold">
+            18. CERTIFICATION OF THE CONTRACTING PARTIES:
+        </div>
+
+        <p style="font-size:7px; line-height:1.4;">
+            THIS IS TO CERTIFY: That I,
+            <input class="inline-input" style="width:100px;" type="text">
+            and I,
+            <input class="inline-input" style="width:100px;" type="text">
+            both of legal age, of our own free will and accord, and in the presence
+            of the person solemnizing this marriage and of the witnesses named below,
+            take each other as husband and wife and are executing further that we
+            have entered a marriage contract.
+        </p>
+
+        <div class="checkbox-row">
+            <input type="checkbox">
+            <span class="checkbox-text">
+                We have entered into a marriage contract.
+            </span>
+        </div>
+
+        <div class="checkbox-row">
+            <input type="checkbox">
+            <span class="checkbox-text">
+                We have read and understood the contents of this certificate.
+            </span>
+        </div>
+
+        <div class="signature-grid">
+
+            <div class="signature-box">
+                <div class="signature-line"></div>
+                <div class="signature-label">
+                    Signature of Husband
+                </div>
+            </div>
+
+            <div class="signature-box">
+                <div class="signature-line"></div>
+                <div class="signature-label">
+                    Signature of Wife
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="full-row">
+
+        <div class="label-bold">
+            19. CERTIFICATION OF THE SOLEMNIZING OFFICER:
+        </div>
+
+        <p style="font-size:7px; line-height:1.4;">
+            THIS IS TO CERTIFY: That I,
+            <input class="inline-input" style="width:160px;" type="text">
+            on the date and place above-written, personally appeared the
+            above-mentioned parties, of legal age, and having been solemnized
+            together in marriage which was solemnized by me in the presence
+            of the witnesses named below.
+        </p>
+
+        <div class="checkbox-row">
+            <input type="checkbox">
+            <span class="checkbox-text">
+                I certify that the parties were married in my presence.
+            </span>
+        </div>
+
+        <div class="checkbox-row">
+            <input type="checkbox">
+            <span class="checkbox-text">
+                The marriage license was issued on
+                <input class="inline-input" style="width:90px;" type="text">
+                at
+                <input class="inline-input" style="width:100px;" type="text">
+            </span>
+        </div>
+
+        <div class="checkbox-row">
+            <input type="checkbox">
+            <span class="checkbox-text">
+                No marriage licenses were required.
+            </span>
+        </div>
+
+        <div class="checkbox-row">
+            <input type="checkbox">
+            <span class="checkbox-text">
+                The marriage was solemnized in accordance with applicable law.
+            </span>
+        </div>
+
+        <div class="signature-grid">
+
+            <div class="signature-box">
+                <div class="signature-line"></div>
+                <div class="signature-label">
+                    Signature / Printed Name of Solemnizing Officer
+                </div>
+            </div>
+
+            <div class="signature-box">
+                <div class="signature-line"></div>
+                <div class="signature-label">
+                    Position / Designation
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="two-col">
+
+        <div class="person-col">
+            <div class="person-title">20a. RECEIVED BY</div>
+
+            <div class="person-content">
+
+                <label class="label">Signature</label>
+                <input type="text">
+
+                <label class="label">Name in Print</label>
+                <input type="text">
+
+                <label class="label">Title or Position</label>
+                <input type="text">
+
+                <label class="label">Date</label>
+                <input type="date">
+
+            </div>
+        </div>
+
+        <div class="person-col">
+            <div class="person-title">
+                22. REGISTERED AT THE OFFICE OF THE CIVIL REGISTRAR
+            </div>
+
+            <div class="person-content">
+
+                <label class="label">Signature</label>
+                <input type="text">
+
+                <label class="label">Name in Print</label>
+                <input type="text">
+
+                <label class="label">Title or Position</label>
+                <input type="text">
+
+                <label class="label">Date</label>
+                <input type="date">
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="full-row">
+        <span class="label-bold">
+            REMARKS/ANNOTATIONS
+        </span>
+
+        <textarea rows="3"></textarea>
+    </div>
+
+    <div class="full-row">
+
+        <div class="label-bold">
+            TO BE FILLED-UP AT THE OFFICE OF THE CIVIL REGISTRAR
+        </div>
+
+        <div class="box-grid">
+
+            <div>
+                <div class="label">1W</div>
+                <div class="number-box"></div>
+            </div>
+
+            <div>
+                <div class="label">2W</div>
+                <div class="number-box"></div>
+            </div>
+
+            <div>
+                <div class="label">3W</div>
+                <div class="number-box"></div>
+            </div>
+
+            <div>
+                <div class="label">4W</div>
+                <div class="number-box"></div>
+            </div>
+
+            <div>
+                <div class="label">5W</div>
+                <div class="number-box"></div>
+            </div>
+
+            <div>
+                <div class="label">6W</div>
+                <div class="number-box"></div>
+            </div>
+
+            <div>
+                <div class="label">7W</div>
+                <div class="number-box"></div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<div class="page">
+
+    <div class="full-row">
+
+        <div class="label-bold">
+            20b. WITNESSES (Print Name and Sign):
+        </div>
+
+        <div class="signature-grid">
+
+            <div class="signature-box">
+                <div class="signature-line"></div>
+                <input type="text" placeholder="Printed Name">
+                <div class="signature-line"></div>
+                <input type="text" placeholder="Signature">
+            </div>
+
+            <div class="signature-box">
+                <div class="signature-line"></div>
+                <input type="text" placeholder="Printed Name">
+                <div class="signature-line"></div>
+                <input type="text" placeholder="Signature">
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="section-title">
+        AFFIDAVIT OF SOLEMNIZING OFFICER
+    </div>
+
+    <div class="full-row affidavit">
+
+        <p>
+            I,
+            <input class="inline-input" style="width:180px;" type="text">
+            of legal age, Solemnizing Officer of
+            <input class="inline-input" style="width:150px;" type="text">
+            with address at
+            <input class="inline-input" style="width:160px;" type="text">
+            after having solemnized the marriage below in accordance with law,
+            do hereby depose and say:
+        </p>
+
+
+        <p>
+            <strong>1.</strong>
+            That I have solemnized the marriage between:
+        </p>
+
+        <div class="indent">
+
+            <div class="checkbox-row">
+                <input type="checkbox">
+                <span>
+                    That I have ascertained the qualifications of the contracting
+                    parties and have found no legal impediment for them to marry.
+                </span>
+            </div>
+
+            <div class="checkbox-row">
+                <input type="checkbox">
+                <span>
+                    That this marriage was performed in articulo mortis or at the
+                    point of death.
+                </span>
+            </div>
+
+            <div class="checkbox-row">
+                <input type="checkbox">
+                <span>
+                    That the contracting parties were physically unable to sign
+                    the marriage certificate by reason of signature or mark.
+                </span>
+            </div>
+
+            <div class="checkbox-row">
+                <input type="checkbox">
+                <span>
+                    That the residence of either party is located in the
+                    municipality where the marriage was solemnized.
+                </span>
+            </div>
+
+            <div class="checkbox-row">
+                <input type="checkbox">
+                <span>
+                    That the marriage was among Muslims or members of the
+                    Ethnic Cultural Communities.
+                </span>
+            </div>
+
+        </div>
+
+
+        <p>
+            <strong>2.</strong>
+            That I took the necessary steps to ascertain the ages and
+            relationship of the contracting parties and that neither of them
+            are under any legal impediment to marry each other.
+        </p>
+
+
+        <p>
+            <strong>3.</strong>
+            That I am executing this affidavit to attest to the truthfulness
+            of the foregoing statements for all legal intents and purposes.
+        </p>
+
+
+        <p style="margin-top:15px;">
+            In truth whereof, I have affixed my signature below this
+            <input class="inline-input" style="width:60px;" type="text">
+            day of
+            <input class="inline-input" style="width:110px;" type="text">
+            20
+            <input class="inline-input" style="width:40px;" type="text">
+            at
+            <input class="inline-input" style="width:120px;" type="text">
+            Philippines.
+        </p>
+
+
+        <div class="signature-box" style="width:50%; margin-left:auto; margin-top:15px;">
+            <div class="signature-line"></div>
+            <div class="signature-label">
+                Signature Over Printed Name of Solemnizing Officer
+            </div>
+        </div>
+
+
+        <p style="margin-top:20px;">
+            SUBSCRIBED AND SWORN to before me this
+            <input class="inline-input" style="width:50px;" type="text">
+            day of
+            <input class="inline-input" style="width:100px;" type="text">
+            at
+            <input class="inline-input" style="width:120px;" type="text">
+            Philippines, affiant who exhibited to me his/her CTC/Valid ID
+            <input class="inline-input" style="width:150px;" type="text">
+            issued on
+            <input class="inline-input" style="width:100px;" type="text">
+            at
+            <input class="inline-input" style="width:100px;" type="text">
+        </p>
+
+
+        <div class="signature-grid">
+
+            <div class="signature-box">
+                <div class="signature-line"></div>
+                <div class="signature-label">
+                    Signature of Administering Officer
+                </div>
+            </div>
+
+            <div class="signature-box">
+                <div class="signature-line"></div>
+                <div class="signature-label">
+                    Position/Title/Designation
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="signature-grid">
+
+            <div>
+                <span class="label">Name in Print</span>
+                <input type="text">
+            </div>
+
+            <div>
+                <span class="label">Address</span>
+                <input type="text">
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="section-title">
+        AFFIDAVIT FOR DELAYED REGISTRATION OF MARRIAGE
+    </div>
+
+    <div class="full-row affidavit">
+
+        <p>
+            I,
+            <input class="inline-input" style="width:180px;" type="text">
+            of legal age, single/married/divorced/widow/widower,
+            with residence and postal address
+            <input class="inline-input" style="width:200px;" type="text">
+            after having duly sworn in accordance with law do hereby depose
+            and say:
+        </p>
+
+
+        <p>
+            <strong>1.</strong>
+            That I am the applicant for the delayed registration of my marriage.
+        </p>
+
+        <div class="indent">
+
+            <div class="checkbox-row">
+                <input type="checkbox">
+                <span>
+                    my marriage with
+                    <input class="inline-input" style="width:150px;" type="text">
+                    in
+                    <input class="inline-input" style="width:100px;" type="text">
+                    on
+                    <input class="inline-input" style="width:100px;" type="text">
+                </span>
+            </div>
+
+            <div class="checkbox-row">
+                <input type="checkbox">
+                <span>
+                    the marriage between
+                    <input class="inline-input" style="width:120px;" type="text">
+                    and
+                    <input class="inline-input" style="width:120px;" type="text">
+                    in
+                    <input class="inline-input" style="width:100px;" type="text">
+                </span>
+            </div>
+
+        </div>
+
+
+        <p>
+            <strong>2.</strong>
+            That the said marriage was solemnized by
+            <input class="inline-input" style="width:160px;" type="text">
+            under:
+        </p>
+
+        <div class="indent">
+
+            <span class="choice">
+                <input type="checkbox">
+                religious ceremony
+            </span>
+
+            <span class="choice">
+                <input type="checkbox">
+                civil ceremony
+            </span>
+
+            <span class="choice">
+                <input type="checkbox">
+                Muslim rite
+            </span>
+
+            <span class="choice">
+                <input type="checkbox">
+                tribal rites
+            </span>
+
+        </div>
+
+
+        <p>
+            <strong>3.</strong>
+            That the marriage was solemnized:
+        </p>
+
+        <div class="indent">
+
+            <div class="checkbox-row">
+                <input type="checkbox">
+                <span>
+                    with marriage license no.
+                    <input class="inline-input" style="width:100px;" type="text">
+                    issued on
+                    <input class="inline-input" style="width:100px;" type="text">
+                    at
+                    <input class="inline-input" style="width:100px;" type="text">
+                </span>
+            </div>
+
+            <div class="checkbox-row">
+                <input type="checkbox">
+                <span>
+                    under Article
+                    <input class="inline-input" style="width:60px;" type="text">
+                    of the Family Code.
+                </span>
+            </div>
+
+        </div>
+
+
+        <p>
+            <strong>4.</strong>
+            If the applicant is either the wife or husband, that I am a citizen
+            of
+            <input class="inline-input" style="width:150px;" type="text">
+            and my spouse is a citizen of
+            <input class="inline-input" style="width:150px;" type="text">
+        </p>
+
+
+        <p>
+            <strong>5.</strong>
+            That the reason for the delay in registering our marriage is
+            <input class="inline-input" style="width:250px;" type="text">
+        </p>
+
+
+        <p>
+            <strong>6.</strong>
+            That I am executing this affidavit to attest to the truthfulness
+            of the foregoing statements for all legal intents and purposes.
+        </p>
+
+
+        <p style="margin-top:15px;">
+            In truth whereof, I have affixed my signature below this
+            <input class="inline-input" style="width:60px;" type="text">
+            day of
+            <input class="inline-input" style="width:100px;" type="text">
+            20
+            <input class="inline-input" style="width:40px;" type="text">
+            at
+            <input class="inline-input" style="width:120px;" type="text">
+            Philippines.
+        </p>
+
+
+        <div class="signature-box" style="width:55%; margin-left:auto; margin-top:15px;">
+            <div class="signature-line"></div>
+            <div class="signature-label">
+                Signature Over Printed Name of Affiant
+            </div>
+        </div>
+
+
+        <p style="margin-top:20px;">
+            SUBSCRIBED AND SWORN to before me this
+            <input class="inline-input" style="width:50px;" type="text">
+            day of
+            <input class="inline-input" style="width:100px;" type="text">
+            at
+            <input class="inline-input" style="width:100px;" type="text">
+            Philippines, affiant who exhibited to me his/her CTC/Valid ID
+            <input class="inline-input" style="width:150px;" type="text">
+            issued on
+            <input class="inline-input" style="width:100px;" type="text">
+            at
+            <input class="inline-input" style="width:100px;" type="text">
+        </p>
+
+
+        <div class="signature-grid">
+
+            <div class="signature-box">
+                <div class="signature-line"></div>
+                <div class="signature-label">
+                    Signature of Administering Officer
+                </div>
+            </div>
+
+            <div class="signature-box">
+                <div class="signature-line"></div>
+                <div class="signature-label">
+                    Position/Title/Designation
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="signature-grid">
+
+            <div>
+                <span class="label">Name in Print</span>
+                <input type="text">
+            </div>
+
+            <div>
+                <span class="label">Address</span>
+                <input type="text">
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+    function clearForm() {
+        if (confirm("Clear all entered information?")) {
+            document.querySelectorAll("input, textarea, select").forEach(function(el) {
+                if (el.type === "checkbox" || el.type === "radio") {
+                    el.checked = false;
+                } else {
+                    el.value = "";
+                }
+            });
+        }
+    }
+</script>
+
+</body>
+</html>
